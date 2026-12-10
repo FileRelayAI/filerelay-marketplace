@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Document API key authentication for Claude Code, Cursor, ChatGPT Desktop, and Pi.
 - Send the API key header from the Claude Code plugin. Keep the shared Agent Plugins MCP config header-free.
