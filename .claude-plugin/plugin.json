@@ -16,5 +16,5 @@
     "oauth"
   ],
   "skills": "./skills",
-  "mcpServers": "./mcp.json"
+  "mcpServers": "./claude-mcp.json"
 }
