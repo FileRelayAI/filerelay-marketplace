@@ -27,6 +27,25 @@ The repository's root `plugin.json`, `skills/`, and `mcp.json` are shared with o
 
 ## Connect FileRelay
 
-After installation, open Cursor's MCP settings and select the FileRelay server. Sign in if prompted. Ask the agent to call `who_am_i` and confirm that it names the intended workspace. FileRelay is ready only after this authenticated check succeeds. Keep credentials in Cursor's account settings, never in this repository.
+Keep the FileRelay skill installed. In Cursor's MCP settings, turn off the plugin's `filerelay` server. It has no authentication header. Cursor does not expand environment variables in the plugin's `mcp.json` headers.
 
-Use Cursor's [plugin documentation](https://cursor.com/docs/plugins) and [plugin reference](https://cursor.com/docs/reference/plugins) for current client behavior.
+Create a key in the FileRelay dashboard under **Settings > API keys**. Load the key from your secret manager in your shell profile and export `FILERELAY_API_KEY`. If you do not launch Cursor from a shell, use your secret manager to set `FILERELAY_API_KEY` in the system environment available to the app. Never write the literal key into a dotfile or this repository. Restart Cursor so it can read the variable.
+
+Add this entry to `~/.cursor/mcp.json` or your project's `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "filerelay-api-key": {
+      "url": "https://www.filerelay.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:FILERELAY_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+Use `filerelay-api-key` in Cursor's MCP settings. Ask the agent to call `who_am_i` on `filerelay-api-key` and confirm that it names the intended workspace.
+
+Use Cursor's [plugin documentation](https://cursor.com/docs/plugins), [plugin reference](https://cursor.com/docs/reference/plugins), and [MCP configuration guide](https://cursor.com/docs/context/mcp#config-interpolation) for current client behavior.

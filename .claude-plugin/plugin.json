@@ -1,6 +1,6 @@
 {
   "name": "filerelay",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Secure file handoffs with other users or agents.",
   "author": {
     "name": "FileRelay",
@@ -16,5 +16,5 @@
     "oauth"
   ],
   "skills": "./skills",
-  "mcpServers": "./mcp.json"
+  "mcpServers": "./claude-mcp.json"
 }

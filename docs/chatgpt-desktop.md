@@ -1,6 +1,6 @@
 # FileRelay for ChatGPT Desktop
 
-This guide is for an assistant helping a user install FileRelay and connect their account. The user provides the repository URL, approves installation, and signs in to FileRelay.
+This guide is for an assistant helping a user install FileRelay and connect their account. The user provides the repository URL, approves installation, and authenticates the FileRelay connection.
 
 ## Install in ChatGPT Desktop
 
@@ -24,7 +24,25 @@ Use `who_am_i` to confirm the connected workspace's name and slug before creatin
 
 Switching workspaces in the FileRelay dashboard does not retarget an existing MCP connection or API key. To use another workspace, establish a connection authorized for that workspace.
 
-If account connection fails, report that the FileRelay connection is not ready. Keep user setup limited to installation, sign-in, and approval of workspace access. Do not claim that a connected account exists until an authenticated tool call succeeds.
+If account connection fails, report that the FileRelay connection is not ready. Offer the manual API key setup below. Do not claim that a connected account exists until an authenticated tool call succeeds.
+
+## Connect with an API key
+
+This setup configures the local Codex host. The ChatGPT desktop app, Codex CLI, and Codex IDE extension share `~/.codex/config.toml`.
+
+Create a key in the FileRelay dashboard under **Settings > API keys** in the intended workspace. Set `FILERELAY_API_KEY` in the environment available to ChatGPT Desktop. Do not put the key in the plugin or in `config.toml`.
+
+Add or update this entry in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.filerelay-api-key]
+url = "https://www.filerelay.ai/mcp"
+bearer_token_env_var = "FILERELAY_API_KEY"
+```
+
+You can also create the entry from **Settings > MCP servers > Add server**. Name it `filerelay-api-key`, choose **Streamable HTTP**, enter the URL above, and save. Then add `bearer_token_env_var` to the same entry in `config.toml`.
+
+Restart the app so it reads the configuration. Open a conversation running on the local Codex host. The app sends `Authorization: Bearer ${FILERELAY_API_KEY}` with the variable expanded. Ask the assistant to call `who_am_i` on `filerelay-api-key` and confirm the intended workspace.
 
 ## Complete the first handoff
 
@@ -35,4 +53,4 @@ If account connection fails, report that the FileRelay connection is not ready. 
 
 Follow `skills/filerelay/SKILL.md` for the full workflow and revocation rules.
 
-References: [Plugin packaging](https://developers.openai.com/plugins/build/plugins), [GitHub workspace import](https://learn.chatgpt.com/docs/enterprise/plugin-management), and [Install and use plugins](https://learn.chatgpt.com/docs/plugins?surface=app).
+References: [Plugin packaging](https://developers.openai.com/plugins/build/plugins), [GitHub workspace import](https://learn.chatgpt.com/docs/enterprise/plugin-management), [Install and use plugins](https://learn.chatgpt.com/docs/plugins?surface=app), and [MCP configuration](https://developers.openai.com/codex/mcp).
