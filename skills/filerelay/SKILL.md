@@ -14,7 +14,7 @@ A FileRelay account can own several workspaces. An MCP connection or API key sta
 1. Call `create_upload_request` with the required file count and expiry.
 2. Give the returned secure upload URL to the sender. The sender opens that page and uploads the files directly to FileRelay storage.
 3. Wait until the upload is complete, then call `list_received_packages`.
-4. Call `issue_download_link` only for a completed package. Use the default five-minute link lifetime unless the user asks for another value within the package retention limit.
+4. Call `issue_download_link` only for a completed package. Use the default one-hour link lifetime unless the user asks for another value within the package retention limit.
 5. Return the expiring FileRelay link. FileRelay does not send email or forward the link. Ask before sending the link through another channel.
 
 Do not claim that ChatGPT imported an attachment or generated a file. FileRelay's MCP tools accept file metadata and return direct upload instructions. They do not proxy file bytes through the MCP server.
